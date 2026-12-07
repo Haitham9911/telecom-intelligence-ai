@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Build public static site. No company secrets, no external dependencies."""
+import html as html_lib
+from urllib.parse import urlsplit
 import csv,datetime as dt,io,json,shutil,sqlite3
 from pathlib import Path
 import updater,quotes,financial_refresh,oman_refresh
@@ -81,6 +83,25 @@ def build(refresh=True):
     if 'const IS_STATIC=false;' not in html:
         raise ValueError('Static build marker is missing')
     html=html.replace('const IS_STATIC=false;', 'const IS_STATIC=true;', 1)
+    # Serve source headlines in initial HTML; the interactive app replaces this fallback.
+    regional={'OTEL','ZAIN','ORDS','STC','EAND','DU','MOBILY'}
+    cards=[]
+    for item in news:
+        if not regional.intersection(item.get('company_ids') or []):continue
+        url=item.get('url','')
+        if urlsplit(url).scheme not in ('https','http'):continue
+        title=html_lib.escape(item.get('title',''))
+        source=html_lib.escape(item.get('publisher') or urlsplit(url).hostname or '')
+        date=html_lib.escape(item.get('published') or '')
+        summary=html_lib.escape(item.get('summary') or '')
+        cards.append(f'<article><h2><a href="{html_lib.escape(url,quote=True)}" rel="noopener noreferrer">{title}</a></h2><p>{source} · <time>{date}</time></p>'+ (f'<p>{summary}</p>' if summary else '')+'</article>')
+        if len(cards)==30:break
+    fallback='<main id="initial-research" style="max-width:1100px;margin:auto;padding:24px"><h1>ذكاء أسواق الاتصالات في الشرق الأوسط وشمال أفريقيا</h1><p>MENA Telecom Market Intelligence</p><p>عناوين من المصادر المنشورة؛ لا تمثل تقييمًا للأثر السوقي أو توصية استثمارية. الأرقام المالية تُراجع من الإفصاحات الرسمية.</p>'+''.join(cards)+'</main>'
+    start=html.index('<div id="app">')+len('<div id="app">')
+    end=html.index('<div id="toast"')
+    html=html[:start]+fallback+'</div>'+html[end:]
+    html=html.replace('This dashboard requires JavaScript. يرجى تفعيل JavaScript لعرض المنصة.','العناوين والمصادر متاحة أعلاه. فعّل JavaScript للمقارنات والفلاتر التفاعلية. Headlines and sources are available above; JavaScript enables interactive comparisons.')
+
     for name in ('styles.css', 'app.js', 'research.js', 'stocks.js', 'intelligence.js', 'indicators.js', 'oman.js','oman-analysis.js','oman-research.js', 'icon.svg'):
         shutil.copy2(R/name, SITE/name)
     (SITE/'index.html').write_text(html,encoding='utf-8')
