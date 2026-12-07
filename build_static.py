@@ -102,7 +102,7 @@ def build(refresh=True):
     html=html[:start]+fallback+'</div>'+html[end:]
     html=html.replace('This dashboard requires JavaScript. يرجى تفعيل JavaScript لعرض المنصة.','العناوين والمصادر متاحة أعلاه. فعّل JavaScript للمقارنات والفلاتر التفاعلية. Headlines and sources are available above; JavaScript enables interactive comparisons.')
 
-    for name in ('styles.css', 'app.js', 'research.js', 'stocks.js', 'intelligence.js', 'indicators.js', 'oman.js','oman-analysis.js','oman-research.js', 'icon.svg'):
+    for name in ('styles.css', 'mena.js', 'app.js', 'research.js', 'stocks.js', 'intelligence.js', 'indicators.js', 'oman.js','oman-analysis.js','oman-research.js', 'icon.svg'):
         shutil.copy2(R/name, SITE/name)
     (SITE/'index.html').write_text(html,encoding='utf-8')
     (SITE/'.nojekyll').write_text('',encoding='utf-8')
