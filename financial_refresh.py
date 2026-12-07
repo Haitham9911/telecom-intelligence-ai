@@ -1,4 +1,5 @@
 """Refresh selected SEC balance-sheet facts; keep reviewed telecom KPIs separate."""
+import reconciliation
 import csv,datetime as dt,json,math,os,re,time
 from pathlib import Path
 from urllib.request import Request,urlopen
@@ -72,7 +73,7 @@ def combined(data_dir):
  records={}
  for row in reviewed.get('records',[])+automatic.get('records',[]):
   if row.get('value') is not None:records[(row['company_id'],row['metric'],row['period_end'])]=row
- return {'schema':1,'reviewed_at':reviewed.get('reviewed_at'),'built_at':now(),'refresh_interval_seconds':INTERVAL,'refresh':automatic.get('companies',{}),'notes':reviewed.get('notes',{}),'records':sorted(records.values(),key=lambda r:(r['company_id'],r['metric'],r['period_end']))}
+ return {'reconciliation_issues':reviewed.get('reconciliation_issues',[]),'reconciliation_summary':reconciliation.summary(list(records.values())),'schema':1,'reviewed_at':reviewed.get('reviewed_at'),'built_at':now(),'refresh_interval_seconds':INTERVAL,'refresh':automatic.get('companies',{}),'notes':reviewed.get('notes',{}),'records':sorted(records.values(),key=lambda r:(r['company_id'],r['metric'],r['period_end']))}
 
 def export(data_dir):
  data_dir=Path(data_dir);data=combined(data_dir)

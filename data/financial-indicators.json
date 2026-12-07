@@ -10438,7 +10438,23 @@
       "method": "reported",
       "reviewed_at": "2026-12-07",
       "label_ar": "الإيرادات",
-      "label_en": "Revenue"
+      "label_en": "Revenue",
+      "rounding_increment": 1,
+      "reconciliation": {
+        "status": "matched",
+        "statement_url": "https://investors.du.ae/static-files/a036639f-edfc-4f02-8dc4-d0fb832115a7",
+        "statement_page": "Printed page 8 / PDF page 10",
+        "statement_label": "Total revenue",
+        "statement_value": 14635.917,
+        "statement_currency": "AED",
+        "statement_unit": "million_currency",
+        "period_end": "2024-12-31",
+        "period_type": "annual",
+        "scope_en": "Consolidated company",
+        "checked_at": "2026-12-07",
+        "tolerance": 0.5,
+        "definition_note": "FY2025 consolidated audited financial statements; AED 000 divided by 1000. Displayed release amount rounded to AED million. FY2024 comparator is re-presented (note 39). EBITDA maps to operating profit before depreciation and amortization as defined in FY2025 earnings release footnote 2."
+      }
     },
     {
       "company_id": "DU",
@@ -10460,7 +10476,23 @@
       "method": "reported",
       "reviewed_at": "2026-12-07",
       "label_ar": "الإيرادات",
-      "label_en": "Revenue"
+      "label_en": "Revenue",
+      "rounding_increment": 1,
+      "reconciliation": {
+        "status": "matched",
+        "statement_url": "https://investors.du.ae/static-files/a036639f-edfc-4f02-8dc4-d0fb832115a7",
+        "statement_page": "Printed page 8 / PDF page 10",
+        "statement_label": "Total revenue",
+        "statement_value": 15905.421,
+        "statement_currency": "AED",
+        "statement_unit": "million_currency",
+        "period_end": "2025-12-31",
+        "period_type": "annual",
+        "scope_en": "Consolidated company",
+        "checked_at": "2026-12-07",
+        "tolerance": 0.5,
+        "definition_note": "FY2025 consolidated audited financial statements; AED 000 divided by 1000. Displayed release amount rounded to AED million. FY2024 comparator is re-presented (note 39). EBITDA maps to operating profit before depreciation and amortization as defined in FY2025 earnings release footnote 2."
+      }
     },
     {
       "company_id": "DU",
@@ -10548,7 +10580,23 @@
       "method": "reported",
       "reviewed_at": "2026-12-07",
       "label_ar": "EBITDA",
-      "label_en": "EBITDA"
+      "label_en": "EBITDA",
+      "rounding_increment": 1,
+      "reconciliation": {
+        "status": "matched",
+        "statement_url": "https://investors.du.ae/static-files/a036639f-edfc-4f02-8dc4-d0fb832115a7",
+        "statement_page": "Printed page 8 / PDF page 10",
+        "statement_label": "Operating profit before depreciation and amortization",
+        "statement_value": 6469.839,
+        "statement_currency": "AED",
+        "statement_unit": "million_currency",
+        "period_end": "2024-12-31",
+        "period_type": "annual",
+        "scope_en": "Consolidated company",
+        "checked_at": "2026-12-07",
+        "tolerance": 0.5,
+        "definition_note": "FY2025 consolidated audited financial statements; AED 000 divided by 1000. Displayed release amount rounded to AED million. FY2024 comparator is re-presented (note 39). EBITDA maps to operating profit before depreciation and amortization as defined in FY2025 earnings release footnote 2."
+      }
     },
     {
       "company_id": "DU",
@@ -10570,7 +10618,23 @@
       "method": "reported",
       "reviewed_at": "2026-12-07",
       "label_ar": "EBITDA",
-      "label_en": "EBITDA"
+      "label_en": "EBITDA",
+      "rounding_increment": 1,
+      "reconciliation": {
+        "status": "matched",
+        "statement_url": "https://investors.du.ae/static-files/a036639f-edfc-4f02-8dc4-d0fb832115a7",
+        "statement_page": "Printed page 8 / PDF page 10",
+        "statement_label": "Operating profit before depreciation and amortization",
+        "statement_value": 7338.388,
+        "statement_currency": "AED",
+        "statement_unit": "million_currency",
+        "period_end": "2025-12-31",
+        "period_type": "annual",
+        "scope_en": "Consolidated company",
+        "checked_at": "2026-12-07",
+        "tolerance": 0.5,
+        "definition_note": "FY2025 consolidated audited financial statements; AED 000 divided by 1000. Displayed release amount rounded to AED million. FY2024 comparator is re-presented (note 39). EBITDA maps to operating profit before depreciation and amortization as defined in FY2025 earnings release footnote 2."
+      }
     },
     {
       "company_id": "DU",
@@ -10658,7 +10722,23 @@
       "method": "reported",
       "reviewed_at": "2026-12-07",
       "label_ar": "صافي الربح",
-      "label_en": "Net profit"
+      "label_en": "Net profit",
+      "rounding_increment": 1,
+      "reconciliation": {
+        "status": "matched",
+        "statement_url": "https://investors.du.ae/static-files/a036639f-edfc-4f02-8dc4-d0fb832115a7",
+        "statement_page": "Printed page 8 / PDF page 10",
+        "statement_label": "Net Profit for the year",
+        "statement_value": 2487.547,
+        "statement_currency": "AED",
+        "statement_unit": "million_currency",
+        "period_end": "2024-12-31",
+        "period_type": "annual",
+        "scope_en": "Consolidated company",
+        "checked_at": "2026-12-07",
+        "tolerance": 0.5,
+        "definition_note": "FY2025 consolidated audited financial statements; AED 000 divided by 1000. Displayed release amount rounded to AED million. FY2024 comparator is re-presented (note 39). EBITDA maps to operating profit before depreciation and amortization as defined in FY2025 earnings release footnote 2."
+      }
     },
     {
       "company_id": "DU",
@@ -10680,7 +10760,23 @@
       "method": "reported",
       "reviewed_at": "2026-12-07",
       "label_ar": "صافي الربح",
-      "label_en": "Net profit"
+      "label_en": "Net profit",
+      "rounding_increment": 1,
+      "reconciliation": {
+        "status": "matched",
+        "statement_url": "https://investors.du.ae/static-files/a036639f-edfc-4f02-8dc4-d0fb832115a7",
+        "statement_page": "Printed page 8 / PDF page 10",
+        "statement_label": "Net Profit for the year",
+        "statement_value": 2905.085,
+        "statement_currency": "AED",
+        "statement_unit": "million_currency",
+        "period_end": "2025-12-31",
+        "period_type": "annual",
+        "scope_en": "Consolidated company",
+        "checked_at": "2026-12-07",
+        "tolerance": 0.5,
+        "definition_note": "FY2025 consolidated audited financial statements; AED 000 divided by 1000. Displayed release amount rounded to AED million. FY2024 comparator is re-presented (note 39). EBITDA maps to operating profit before depreciation and amortization as defined in FY2025 earnings release footnote 2."
+      }
     },
     {
       "company_id": "DU",
@@ -11627,6 +11723,21 @@
       "reviewed_at": "2026-12-07",
       "label_ar": "صافي الدين بتعريف الشركة",
       "label_en": "Company-defined net debt"
+    }
+  ],
+  "reconciliation_issues": [
+    {
+      "company_id": "MOBILY",
+      "metric": "net_profit",
+      "period_end": "2021-12-31",
+      "status": "unresolved",
+      "checked_at": "2026-12-07",
+      "note_ar": "قيمة 2021 غير مدرجة حتى الحسم: عرض نتائج 2024 يذكر 1,072 مليون ريال، بينما ملخص التقرير السنوي 2024 يذكر 1,071. يلزم الرجوع إلى القوائم الأصلية وتفسيرات المقارنات.",
+      "note_en": "FY2021 value remains withheld: FY2024 earnings presentation shows SAR 1072m; FY2024 annual-report summary shows SAR 1071m. Resolve against original financial statements and comparator explanations.",
+      "source_urls": [
+        "https://www.mobily.com.sa/wps/wcm/connect/39f8f8d4-15d0-4848-adf7-ec4e1284b02e/Earnings%2BPresentation%2BFY%2B2024.pdf?MOD=AJPERES#page=14",
+        "https://www.mobily.com.sa/wps/wcm/connect/7d65b1b3-217f-470c-8412-9ba1c3d6eb2a/Mobily%2BAR24%2B-%2BEnglish.pdf?MOD=AJPERES#page=84"
+      ]
     }
   ]
 }

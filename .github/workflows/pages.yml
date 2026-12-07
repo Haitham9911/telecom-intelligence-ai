@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Validate offline tests
-        run: python -m unittest -v test_live.py test_app.py test_deploy.py test_quotes.py test_intelligence.py test_financial_refresh.py test_oman.py test_cache_merge.py
+        run: python -m unittest -v test_live.py test_app.py test_deploy.py test_quotes.py test_intelligence.py test_financial_refresh.py test_oman.py test_cache_merge.py test_reconciliation.py
       - name: Check financial calculations
         run: |
           node test_intelligence.cjs
