@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parent
 DATA=ROOT/'data'
 SECURITIES={'OTEL':'OTEL','ORED':'ORDS'}
 PREFIX='ctl00_ContentPlaceHolder1_'
-FIELDS={'CompanySymbolLabel':'symbol','LTPLabel':'price','PrevCloseLabel':'previous_close','ChangeLabel':'reported_change'}
+FIELDS={'CompanySymbolLabel':'symbol','LTPLabel':'price','PrevCloseLabel':'previous_close','ChangeLabel':'reported_change','IssuedSharesLabel1':'issued_shares','IssuedSharesLabel':'issued_shares'}
 CLASSES={'company-high':'high','company-low':'low','company-volume':'volume'}
 
 class QuoteHTML(HTMLParser):
@@ -55,6 +55,11 @@ def parse_msx(html,symbol):
     for field in ('high','low','volume'):
         if v.get(field):
             n=number(v[field]);result[field]=int(n) if field=='volume' else float(n)
+    if v.get('issued_shares'):
+        try:
+            shares=number(v['issued_shares'])
+            if shares>0 and shares==shares.to_integral_value():result['issued_shares']=int(shares)
+        except (ValueError, ArithmeticError):pass
     if result.get('high',price)<price or result.get('low',price)>price:raise ValueError('Price outside published session range')
     return result
 
@@ -94,14 +99,15 @@ def refresh(data_dir=None,fetcher=download,now=None):
         company,symbol=item
         try:
             quote=parse_msx(fetch_quote('https://www.msx.om/snapshot.aspx?s='+symbol,fetcher),symbol)
-            return dict(quote,company_id=company,fetched_at=checked,last_attempt=checked,fetch_status='ok')
+            return dict(quote,company_id=company,fetched_at=checked,last_attempt=checked,fetch_status='ok',retrieval_method='scheduled_exchange_fetch')
         except Exception as exc:
             # A failed run never advances the last successful retrieval timestamp.
             quote=dict(prior.get(company,{'company_id':company,'symbol':symbol,'exchange':'MSX','currency':'OMR','source':'Muscat Stock Exchange','source_url':'https://www.msx.om/snapshot.aspx?s='+symbol,'price':None,'quote_time':None,'fetched_at':None,'source_delay_minutes':15}))
             quote.update(last_attempt=checked,fetch_status='error',error_type=type(exc).__name__)
             if isinstance(exc,urllib.error.HTTPError):quote['http_status']=exc.code
             else:quote.pop('http_status',None)
-            print('MSX quote failed:',symbol,quote['error_type'],quote.get('http_status',''))
+            quote['validation_reason']=str(exc) if str(exc) in {'Security identity did not match','Missing or invalid price','Price and reported change did not reconcile','Price outside published session range','Expected HTML quote','Oversized quote response','Non-finite quote'} else None
+            print('MSX quote failed:',symbol,quote['error_type'],quote.get('http_status',''),quote.get('validation_reason') or '')
             return quote
     with ThreadPoolExecutor(max_workers=2) as pool:quotes=list(pool.map(update,SECURITIES.items()))
     result={'schema':1,'checked_at':checked,'poll_interval_seconds':1800,'quotes':quotes}
