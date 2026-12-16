@@ -21,6 +21,11 @@ class QuoteTests(unittest.TestCase):
   self.assertEqual(q['currency'],'OMR');self.assertEqual(q['price'],1.355)
   self.assertEqual(q['change'],-.005);self.assertEqual(q['change_percent'],-.37)
   self.assertEqual(q['volume'],7277488);self.assertIsNone(q['quote_time'])
+ def test_issued_shares_optional_and_exact(self):
+  q=quotes.parse_msx(HTML+'<span id="ctl00_ContentPlaceHolder1_IssuedSharesLabel1">750,000,000</span>','OTEL')
+  self.assertEqual(q['issued_shares'],750000000)
+  q=quotes.parse_msx(HTML+'<span id="ctl00_ContentPlaceHolder1_IssuedSharesLabel1">2.5</span>','OTEL')
+  self.assertNotIn('issued_shares',q)
  def test_wrong_security_rejected(self):
   with self.assertRaises(ValueError):quotes.parse_msx(HTML,'ORDS')
  def test_inconsistent_change_rejected(self):
