@@ -30,3 +30,25 @@ assert.equal(calc("derived(profile('TEF'),'2025','profit_growth')"),null);
 assert.ok(Math.abs(calc("derived(profile('TEF'),'2025','revenue_growth')")-(35120/35671-1)*100)<1e-9);
 assert.equal(calc("comparisonPeriod({annual:[],latest:{period:'Q3 2026'}},'2026')"),null);
 console.log('Global definitions, restated comparators and interim scope: 7 checks passed');
+
+Object.assign(context,{lang:'en',t:(ar,en)=>en,escapeHTML:v=>String(v??''),dateLabel:v=>v||'Unavailable',metric:v=>v,unit:v=>v,external:(u,l)=>`<a href="${u}">${l}</a>`,section:(a,b)=>a+b,icon:()=>'',pageHeading:x=>x,companyName:c=>c.name,news:[],status:{last_success:null,feeds_failed:2},feedRequestFailed:false,omanFetchFailed:false,omanData:JSON.parse(fs.readFileSync('data/oman-market.json','utf8')),stockSlot:()=>'',statusBanner:()=>'',storyRow:()=>''});
+assert.equal(calc("executiveFact('consolidated','revenue').value"),2579.806);
+assert.equal(calc("executiveFact('excluding_zain','revenue').value"),535.19);
+assert.equal(calc("executiveFact('excluding_zain','attributable_profit')"),undefined);
+assert.ok(Math.abs(calc("executiveDelta(executiveFact('consolidated','ebitda_margin')).value")+0.04)<1e-8);
+assert.equal(calc("executiveDelta(executiveFact('consolidated','ebitda_margin')).suffix"),' pp');
+assert.ok(calc("executiveAnswer('performance','consolidated')").includes('investment gains'));
+assert.ok(calc("executiveAnswer('performance','excluding_zain')").includes('not calculated by subtracting Zain'));
+assert.ok(calc("executiveAnswer('market','consolidated')").includes('16.1%'));
+assert.ok(calc("executiveAnswer('peer','consolidated')").includes('FY2025'));
+assert.ok(calc('dashboard()').includes('2,579.81'));
+assert.ok(calc('dashboard()').includes('Group snapshots'));
+assert.ok(calc('dashboard()').includes('Sources failing: 2'));
+calc("executiveScope='excluding_zain'; executiveTopic='market'");
+assert.ok(calc('dashboard()').includes('535.19'));
+for(const key of ['performance','market','peer','quality','regulation']){assert.ok(!calc(`executiveAnswer('${key}', 'excluding_zain')`).includes('NaN'));}
+context.lang='ar'; context.t=(ar,en)=>ar;
+assert.ok(calc('dashboard()').includes('عمانتل · موجز الإدارة'));
+context.omanData=null;
+assert.ok(calc('executiveMarket()').includes('بانتظار بيانات'));
+console.log('Executive desk: scoped facts, percentage points, two languages, sourced questions, freshness, missing data and retained group snapshots passed');
