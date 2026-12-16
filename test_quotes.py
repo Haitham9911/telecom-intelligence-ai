@@ -4,6 +4,18 @@ from unittest.mock import patch
 import quotes
 HTML=(Path(__file__).parent/'tests/fixtures/msx-quote.html').read_text()
 class QuoteTests(unittest.TestCase):
+ def test_retry_transient_but_not_access_denial(self):
+  import urllib.error
+  tries=[]
+  def temporary(url):
+   tries.append(url)
+   if len(tries)==1:raise TimeoutError('temporary')
+   return HTML
+  self.assertEqual(quotes.fetch_quote('https://example.com',temporary,delay=lambda _:None),HTML)
+  self.assertEqual(len(tries),2)
+  def forbidden(url):
+   raise urllib.error.HTTPError(url,403,'Forbidden',None,None)
+  with self.assertRaises(urllib.error.HTTPError):quotes.fetch_quote('https://example.com',forbidden,delay=lambda _:self.fail('403 should not retry'))
  def test_price_currency_change_and_unknown_trade_time(self):
   q=quotes.parse_msx(HTML,'OTEL')
   self.assertEqual(q['currency'],'OMR');self.assertEqual(q['price'],1.355)
