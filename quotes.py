@@ -5,6 +5,8 @@ import json
 import math
 import re
 import urllib.request
+import urllib.error
+import time
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from html.parser import HTMLParser
@@ -64,6 +66,16 @@ def download(url):
         if len(raw)>2_000_000:raise ValueError('Oversized quote response')
         return raw.decode('utf-8')
 
+def fetch_quote(url,fetcher,delay=time.sleep):
+    """One bounded retry for transient network/5xx errors; no retry on access denials or invalid data."""
+    try:
+        return fetcher(url)
+    except (TimeoutError, ConnectionError, urllib.error.URLError) as exc:
+        if isinstance(exc,urllib.error.HTTPError) and exc.code not in (500,502,503,504):
+            raise
+        delay(1)
+        return fetcher(url)
+
 def read(path):
     try:
         data=json.loads(path.read_text(encoding='utf-8'))
@@ -81,12 +93,15 @@ def refresh(data_dir=None,fetcher=download,now=None):
     def update(item):
         company,symbol=item
         try:
-            quote=parse_msx(fetcher('https://www.msx.om/snapshot.aspx?s='+symbol),symbol)
+            quote=parse_msx(fetch_quote('https://www.msx.om/snapshot.aspx?s='+symbol,fetcher),symbol)
             return dict(quote,company_id=company,fetched_at=checked,last_attempt=checked,fetch_status='ok')
         except Exception as exc:
             # A failed run never advances the last successful retrieval timestamp.
             quote=dict(prior.get(company,{'company_id':company,'symbol':symbol,'exchange':'MSX','currency':'OMR','source':'Muscat Stock Exchange','source_url':'https://www.msx.om/snapshot.aspx?s='+symbol,'price':None,'quote_time':None,'fetched_at':None,'source_delay_minutes':15}))
             quote.update(last_attempt=checked,fetch_status='error',error_type=type(exc).__name__)
+            if isinstance(exc,urllib.error.HTTPError):quote['http_status']=exc.code
+            else:quote.pop('http_status',None)
+            print('MSX quote failed:',symbol,quote['error_type'],quote.get('http_status',''))
             return quote
     with ThreadPoolExecutor(max_workers=2) as pool:quotes=list(pool.map(update,SECURITIES.items()))
     result={'schema':1,'checked_at':checked,'poll_interval_seconds':1800,'quotes':quotes}
